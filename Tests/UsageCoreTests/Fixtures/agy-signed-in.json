@@ -1,0 +1,31 @@
+{
+ "exit": 0,
+ "reply": {
+  "status": "SUCCESS",
+  "command": {
+   "name": "usage",
+   "data": {
+    "groups": [
+     {
+      "name": "Gemini Models",
+      "buckets": [
+       {
+        "id": "gemini-weekly",
+        "window": "weekly",
+        "remaining_fraction": 0.75,
+        "reset_time": "2027-01-01T12:00:00Z"
+       },
+       {
+        "id": "gemini-5h",
+        "window": "5h",
+        "remaining_fraction": 0.5,
+        "reset_time": "2026-12-27T12:00:00Z"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "stderr": ""
+}

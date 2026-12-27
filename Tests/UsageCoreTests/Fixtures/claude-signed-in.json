@@ -1,0 +1,52 @@
+{
+ "type": "control_response",
+ "response": {
+  "subtype": "success",
+  "request_id": "b",
+  "response": {
+   "subscription_type": "pro",
+   "rate_limits_available": true,
+   "rate_limits": {
+    "five_hour": null,
+    "seven_day": {
+     "utilization": 30,
+     "resets_at": "2027-01-01T18:00:00+00:00"
+    },
+    "maple_sundial": null,
+    "limits": [
+     {
+      "kind": "weekly_all",
+      "group": "weekly",
+      "percent": 30,
+      "resets_at": "2027-01-01T18:00:00+00:00",
+      "scope": null
+     },
+     {
+      "kind": "weekly_scoped",
+      "group": "weekly",
+      "percent": 10,
+      "resets_at": "2027-01-01T18:00:00+00:00",
+      "scope": {
+       "model": {
+        "display_name": "Fable"
+       }
+      }
+     }
+    ],
+    "spend": {
+     "used": {
+      "amount_minor": 500,
+      "currency": "USD",
+      "exponent": 2
+     },
+     "limit": {
+      "amount_minor": 2000,
+      "currency": "USD",
+      "exponent": 2
+     },
+     "enabled": true
+    }
+   }
+  }
+ }
+}

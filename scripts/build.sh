@@ -1,0 +1,28 @@
+#!/bin/sh
+# Builds and signs build/UsageWidget.app with Command Line Tools only.
+set -eu
+cd "$(dirname "$0")/.."
+APP=build/UsageWidget.app
+[ "$(uname -m)" = arm64 ] || { echo "This needs a Mac with Apple silicon."; exit 1; }
+FLAGS="-O -swift-version 6 -target arm64-apple-macos15.0 -parse-as-library"
+rm -rf build
+APPEX="$APP/Contents/PlugIns/UsageWidgetExtension.appex"
+mkdir -p "$APP/Contents/MacOS" "$APPEX/Contents/MacOS"
+
+swiftc $FLAGS -emit-library -static -emit-module -module-name UsageCore \
+  -emit-module-path build/UsageCore.swiftmodule -o build/libUsageCore.a Sources/UsageCore/*.swift
+swiftc $FLAGS -I build -L build -lUsageCore -o "$APP/Contents/MacOS/UsageWidget" Sources/App/*.swift
+swiftc $FLAGS -application-extension -I build -L build -lUsageCore -Xlinker -e -Xlinker _NSExtensionMain \
+  -o "$APPEX/Contents/MacOS/UsageWidgetExtension" Sources/Widget/*.swift
+cp Resources/App-Info.plist "$APP/Contents/Info.plist"
+cp Resources/Widget-Info.plist "$APPEX/Contents/Info.plist"
+
+# A new number each time, so macOS doesn't keep showing an older build of the widget.
+NUMBER=$(date +%Y%m%d.%H%M%S)
+plutil -replace CFBundleVersion -string "$NUMBER" "$APP/Contents/Info.plist"
+plutil -replace CFBundleVersion -string "$NUMBER" "$APPEX/Contents/Info.plist"
+
+codesign -f -s - --entitlements Resources/Widget.entitlements "$APPEX"
+codesign -f -s - "$APP"
+codesign --verify --deep --strict "$APP"
+echo "Built $APP"
