@@ -1,3 +1,5 @@
+<img src="docs/icon.png" width="96" alt="">
+
 # AI Usage Widget
 
 A macOS desktop widget that shows how much of your AI plans you have used, all in one place.

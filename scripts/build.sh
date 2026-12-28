@@ -8,13 +8,14 @@ APP=build/UsageWidget.app
 FLAGS="-O -swift-version 6 -target arm64-apple-macos15.0 -parse-as-library"
 rm -rf build
 APPEX="$APP/Contents/PlugIns/UsageWidgetExtension.appex"
-mkdir -p "$APP/Contents/MacOS" "$APPEX/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APPEX/Contents/MacOS"
 
 swiftc $FLAGS -emit-library -static -emit-module -module-name UsageCore \
   -emit-module-path build/UsageCore.swiftmodule -o build/libUsageCore.a Sources/UsageCore/*.swift
 swiftc $FLAGS -I build -L build -lUsageCore -o "$APP/Contents/MacOS/UsageWidget" Sources/App/*.swift
 swiftc $FLAGS -application-extension -I build -L build -lUsageCore -Xlinker -e -Xlinker _NSExtensionMain \
   -o "$APPEX/Contents/MacOS/UsageWidgetExtension" Sources/Widget/*.swift
+cp Resources/AppIcon.icns "$APP/Contents/Resources/"
 cp Resources/App-Info.plist "$APP/Contents/Info.plist"
 cp Resources/Widget-Info.plist "$APPEX/Contents/Info.plist"
 
