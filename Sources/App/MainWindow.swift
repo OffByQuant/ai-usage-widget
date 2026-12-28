@@ -21,10 +21,12 @@ struct MainWindow: View {
                 Text("Checking for the first time…").padding()
             }
             RowPicker(model: model).padding(10)
+            Toggle("Start at login", isOn: Binding(get: { model.startsAtLogin }, set: { model.startAtLogin($0) })).padding(.horizontal, 10)
             HStack {
                 if let text = signIn.problem ?? model.message { Text(text).font(.callout).foregroundStyle(.secondary) }
                 Spacer()
                 if model.checking { ProgressView().controlSize(.small) }
+                Button("Quit") { NSApp.terminate(nil) }.help("The widget stops updating until you open the app again.")
                 Button("Check now") { model.check(.checkNow) }.disabled(model.checking)
             }
             .padding(.top, 12)

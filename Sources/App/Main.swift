@@ -10,6 +10,7 @@ import WidgetKit
     @Published var checking = false
     @Published var message: String?
     @Published private(set) var rows = Rows.load()
+    @Published private(set) var startsAtLogin = LoginItem().isOn
     let signIn = SignIn()
     let keyForm = KeyForm()
     private let runner: RoundRunner
@@ -27,6 +28,11 @@ import WidgetKit
         if on { rows.insert(id) } else { rows.remove(id) }
         Rows.save(rows)
         check(.launch)
+    }
+
+    func startAtLogin(_ on: Bool) {
+        do { try LoginItem().set(on) } catch { message = "The login setting couldn't be changed." }
+        startsAtLogin = LoginItem().isOn
     }
 
     func check(_ trigger: Trigger) {
@@ -62,7 +68,9 @@ import WidgetKit
     private let network = NWPathMonitor()
 
     func applicationDidFinishLaunching(_ note: Notification) {
+        guard Bundle.main.bundlePath == LoginItem.appPath else { return askToMove() }
         NSApp.mainMenu = editMenu()
+        welcome()
         model.check(.launch)
         timer = Timer.scheduledTimer(withTimeInterval: 3600, repeats: true) { [model] _ in
             MainActor.assumeIsolated { model.check(.hourly) }
@@ -77,6 +85,25 @@ import WidgetKit
             Task { @MainActor in model.check(.wake) }
         }
         network.start(queue: .main)
+    }
+
+    /// Run from the disk image, the widget would vanish when the image is ejected.
+    private func askToMove() {
+        let alert = NSAlert()
+        alert.messageText = "Move Usage Widget to Applications"
+        alert.informativeText = "Drag it into your Applications folder, then open it from there."
+        alert.addButton(withTitle: "Quit")
+        NSApp.activate()
+        alert.runModal()
+        NSApp.terminate(nil)
+    }
+
+    /// The first time only: starts at login from now on, and shows the window, where that can be turned off.
+    private func welcome() {
+        guard !UserDefaults.standard.bool(forKey: "welcomed") else { return }
+        UserDefaults.standard.set(true, forKey: "welcomed")
+        model.startAtLogin(true)
+        showWindow()
     }
 
     func application(_ app: NSApplication, open urls: [URL]) {

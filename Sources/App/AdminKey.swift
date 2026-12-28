@@ -3,7 +3,7 @@ import Security
 import SwiftUI
 import UsageCore
 
-/// Keeps the OpenAI admin key in the login Keychain. Only the build of the app that saved it can read it.
+/// Keeps the OpenAI admin key in the login Keychain. Only the build that saved it can read it, or one signed with the same certificate.
 enum AdminKey {
     private static let service = "local.usagewidget", account = "openai-admin"
     private static var item: [CFString: Any] {

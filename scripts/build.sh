@@ -1,5 +1,6 @@
 #!/bin/sh
 # Builds and signs build/UsageWidget.app with Command Line Tools only.
+# make-dmg.sh sets SIGN_ID and SIGN_KEYCHAIN. Otherwise the signature is a local one with no certificate.
 set -eu
 cd "$(dirname "$0")/.."
 APP=build/UsageWidget.app
@@ -22,7 +23,9 @@ NUMBER=$(date +%Y%m%d.%H%M%S)
 plutil -replace CFBundleVersion -string "$NUMBER" "$APP/Contents/Info.plist"
 plutil -replace CFBundleVersion -string "$NUMBER" "$APPEX/Contents/Info.plist"
 
-codesign -f -s - --entitlements Resources/Widget.entitlements "$APPEX"
-codesign -f -s - "$APP"
+set -- -f -s "${SIGN_ID:--}"
+[ -z "${SIGN_KEYCHAIN:-}" ] || set -- "$@" --keychain "$SIGN_KEYCHAIN"
+codesign "$@" --entitlements Resources/Widget.entitlements "$APPEX"
+codesign "$@" "$APP"
 codesign --verify --deep --strict "$APP"
 echo "Built $APP"
