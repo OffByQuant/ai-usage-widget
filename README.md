@@ -64,7 +64,7 @@ Right-click the desktop, choose **Edit Widgets**, and search for **AI Usage**. C
 
 - It never reads browser cookies or your Claude, OpenAI or Google login tokens. Those stay in each vendor's own tool.
 - **OpenCode Go key:** read from OpenCode's local database for each check, sent only to `opencode.ai`, and never saved.
-- **OpenAI admin key:** kept in your Keychain and sent only to `api.openai.com`. Create one limited to reading usage, with an expiry date, because a full admin key can manage your whole organization. If you build the app yourself, you must enter it again after each update, because macOS lets only the build that saved a key read it. Updates from the .dmg are all signed with the same certificate, so they should keep it.
+- **OpenAI admin key:** kept in your Keychain and sent only to `api.openai.com`. Create one limited to reading usage, with an expiry date, because a full admin key can manage your whole organization. If you build the app yourself, you must enter it again after each update, because macOS lets only the build that saved a key read it. Updates from the .dmg are all signed with the same certificate, so they keep it.
 - Readings are kept in `~/Library/Application Support/UsageWidget/snapshot.json`, which holds no logins or keys.
 - There is no analytics, and nothing is sent to the author.
 
